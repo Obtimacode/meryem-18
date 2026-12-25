@@ -33,7 +33,7 @@
 </div>
 
 <div id="friends" aria-hidden="true"><img alt=""><img alt=""></div>
-<header><button id="back" data-aria="back" hidden>←</button><div id="monogram"></div><nav></nav></header>
+<header><div id="monogram"></div><nav data-aria="progress"></nav></header>
 <main>
 <section id="intro">
 <div class="label" data-copy="delivery"></div>
@@ -71,6 +71,7 @@
 <h2 id="greeting" data-copy="greeting"></h2>
 <img id="couple" alt="">
 <p data-copy="since"></p><div id="counter"></div>
+<button id="flip" aria-pressed="false"><span class="turn"><span class="front"><b data-copy="reasons"></b><small data-copy="tap"></small></span><span class="reverse" aria-hidden="true"></span></span></button>
 <button data-next data-copy="cake"></button>
 </section>
 <section hidden class="glass">
@@ -94,23 +95,18 @@
 <use href="#berry" x="59" y="38"/><use href="#berry" x="94" y="32"/><use href="#berry" x="226" y="32"/><use href="#berry" x="261" y="38"/>
 </svg></div>
 <button id="wish" data-copy="wish"></button>
+<button id="send" hidden data-copy="send"></button>
 <p id="result" role="status"></p>
-<button hidden data-next data-copy="album"></button>
-</section>
-<section hidden class="glass">
-<div class="label" data-copy="keepsakes"></div><h2 data-copy="memories"></h2>
-<div id="album"></div>
-<div class="controls"><button data-aria="prev">‹</button><span aria-live="polite"></span><button data-aria="next">›</button></div>
-<p data-copy="hint"></p><button data-next data-copy="read"></button>
+<button hidden data-next data-copy="read"></button>
 </section>
 <section hidden class="glass">
 <h2 data-copy="dear"></h2>
 <button id="skip" data-copy="skip"></button><div id="letter"><span></span></div>
 <h3 data-copy="surprise"></h3>
 <div id="scratch"><strong></strong><canvas data-aria="scratch"></canvas></div>
-<button class="link" id="reveal" data-copy="reveal"></button>
+<output id="percent">0%</output><button class="link" id="reveal" data-copy="reveal"></button>
 <button id="restart" data-copy="restart"></button>
 </section>
 </main>
-<dialog data-aria="details"><button data-aria="close">×</button><img alt=""><h3></h3><p></p></dialog>
+<svg id="flight" hidden aria-hidden="true" viewBox="0 85 80 143"><use href="#lantern" width="80" height="240"/></svg>
 </body></html>

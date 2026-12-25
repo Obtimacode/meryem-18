@@ -13,15 +13,16 @@ No matter where {age} takes you, my hand is always right here waiting for yours.
 
 Forever yours, {sender}.`,
   scratchRevealText: "Redeem anytime: one dreamy date night planned completely by {sender}, your favorite treats, and endless hugs.",
-  polaroids: [
-    {src:"assets/photo1.jpg", date:"April 2026", caption:"My favorite view is you smiling."},
-    {src:"assets/photo2.jpg", date:"August 2026", caption:"A sunset I’d watch with you twice."},
-    {src:"assets/photo3.jpg", date:"December 2026", caption:"Home is wherever I’m holding your hand."}
+  stages:["Gift","Birthday","Wish","Letter"],
+  loveReasons:[
+    "Your laugh makes me forget what I was worried about.",
+    "You notice the little things that matter to me.",
+    "Even doing nothing feels special when I’m with you."
   ],
   units:["Years","Months","Days","Hours","Minutes","Seconds"],
   copy:{
     delivery:"A birthday love letter", intro:"For you,", tag:"For {name} • From {sender}",
-    open:"Open Your Gift", back:"Previous page",
+    open:"Open Your Gift", progress:"Birthday steps",
     greeting:"Happy {age}th Birthday, My Love {name}",
     coupleAlt:"Two little friends sharing a birthday cake",
     since:"You’ve been lighting up the world for", cake:"Time for cake →",
@@ -29,17 +30,16 @@ Forever yours, {sender}.`,
     first:"Blow out the first candle", second:"Blow out the second candle",
     wish:"Make a Wish & Blow Out the Candles",
     welcome:"Welcome to {age}, {name} — I’ll be right beside you for every wish. Love, {sender}.",
-    album:"Open our album →", keepsakes:"You and me", memories:"Our memories",
-    hint:"Swipe to browse · Tap to enlarge", prev:"Previous photo", next:"Next photo",
-    details:"Photo details", close:"Close photo", read:"Read my letter →",
+    reasons:"Three reasons I love you", tap:"Tap to turn this card over",
+    send:"Send Your Wish to the Sky", read:"Read my letter →",
     dear:"My dearest {name},", skip:"Show Full Letter", surprise:"One last surprise",
-    scratch:"Scratch to reveal", reveal:"Reveal without scratching", restart:"Start again ↻"
+    scratch:"Scratch to reveal", reveal:"Reveal without scratching", restart:"Replay Surprise"
   }
 };
 
 const $ = s => document.querySelector(s);
 const all = s => Array.from(document.querySelectorAll(s));
-const {recipientName,age,polaroids} = CONFIG;
+const {recipientName,age} = CONFIG;
 const fill = s => s.replaceAll("{name}",recipientName).replaceAll("{age}",age);
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const pages = all("section");
@@ -54,8 +54,43 @@ $("#tag").textContent=copy("tag");
 all("#friends img").forEach((img,i)=>img.src=CONFIG.stickers[i]);
 $("#couple").src=CONFIG.couple;
 $("#couple").alt=copy("coupleAlt");
-pages.forEach(()=> $("nav").append(document.createElement("i")));
-for(let j=0;j<69;j++){
+let furthest=0,openTimer;
+CONFIG.stages.forEach((title,i)=>{
+  const step=document.createElement("button");
+  step.setAttribute("aria-label",(i+1)+" · "+title);
+  step.textContent=i+1;
+  step.onclick=()=>show(i);
+  $("nav").append(step);
+});
+const flip=$("#flip");
+CONFIG.loveReasons.forEach(reason=>{
+  const line=document.createElement("span");
+  line.textContent=reason;
+  $(".reverse").append(line);
+});
+flip.onclick=()=>{
+  const turned=flip.getAttribute("aria-pressed")!=="true";
+  flip.setAttribute("aria-pressed",turned);
+  $(".front").setAttribute("aria-hidden",turned);
+  $(".reverse").setAttribute("aria-hidden",!turned);
+};
+document.addEventListener("pointerdown",event=>{
+  if(reduced||event.target.tagName==="CANVAS")return;
+  for(let i=0;i<4;i++){
+    const spark=document.createElement("span");
+    spark.className="spark";
+    spark.setAttribute("aria-hidden","true");
+    spark.textContent=i%2?"♥":"✦";
+    spark.style.left=event.clientX+"px";
+    spark.style.top=event.clientY+"px";
+    document.body.append(spark);
+    spark.animate([{transform:"scale(.4)",opacity:0},{opacity:1,offset:.25},
+      {transform:"translate3d("+(i*24-38)+"px,"+(-38-Math.random()*44)+"px,0) scale(1.2)",opacity:0}],
+      {duration:720,easing:"ease-out"}).onfinish=()=>spark.remove();
+  }
+},{passive:true});
+
+for(let j=0;j<40;j++){
   const star=document.createElement("i");
   star.textContent=j%3?"·":"✦";
   star.style.cssText="left:"+Math.random()*98+"%;top:"+Math.random()*85+"%;font-size:"+(9+Math.random()*16)+"px;animation-delay:-"+Math.random()*4+"s";
@@ -63,7 +98,7 @@ for(let j=0;j<69;j++){
 }
 function celebrate(){
   if(reduced) return;
-  for(let j=0;j<65;j++){
+  for(let j=0;j<42;j++){
     const bit=document.createElement("i");
     bit.className="confetti";
     bit.style.left=Math.random()*100+"%";
@@ -78,18 +113,23 @@ function show(n){
   clearInterval(typing);
   page=n;
   pages.forEach((el,i)=>el.hidden=i!==n);
-  all("nav i").forEach((el,i)=>el.classList.toggle("current",i===n));
-  $("#back").hidden=!n;
-  if(n===1) tick();
-  if(n===3) photo(0);
-  if(n===4) startLetter();
+  clearTimeout(openTimer);
+  $("#intro").classList.remove("opening");
+  furthest=Math.max(furthest,n);
+  all("nav button").forEach((step,i)=>{
+    step.disabled=i>furthest;
+    step.setAttribute("aria-current",i===n?"step":"false");
+  });
+  if(n===1)tick();
+  if(n===3){startLetter();coat()}
+  if(n!==2)$("#flight").setAttribute("hidden","");
   window.scrollTo(0,0);
   const heading=pages[n].querySelector("h1,h2");
   heading.tabIndex=-1;
   heading.focus({preventScroll:true});
 }
 all("[data-next]").forEach(btn=>btn.onclick=()=>show(page+1));
-$("#back").onclick=()=>page===1?location.reload():show(page-1);
+
 $("#restart").onclick=()=>location.reload();
 
 $("#open").onclick=$("#envelope").onclick=()=>{
@@ -97,7 +137,7 @@ $("#open").onclick=$("#envelope").onclick=()=>{
   $("#intro").classList.add("opening");
   
   celebrate();
-  setTimeout(()=>show(1),reduced?0:1400);
+  openTimer=setTimeout(()=>show(1),reduced?0:1400);
 };
 
 // Count calendar months with end-of-month clamping, then local calendar days.
@@ -129,9 +169,7 @@ function blow(target){
   candles.forEach(c=>{if(!target||target===c)c.disabled=true});
   if(candles.every(c=>c.disabled)){
     $("#wish").hidden=true;
-    $("#result").textContent=copy("welcome");
-    $("#result").nextElementSibling.hidden=false;
-    celebrate();
+    $("#send").hidden=false;
   }
 }
 candles.forEach((c,i)=>{
@@ -139,56 +177,22 @@ candles.forEach((c,i)=>{
   c.onclick=()=>blow(c);
 });
 $("#wish").onclick=()=>blow();
-function fallback(img,i){
-  const colors=["#81b8ee","#8dd5d3","#ffb8ae","#9eabe0"];
-  const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
-  <rect width="400" height="400" fill="${colors[i%4]}"/>
-  <circle cx="200" cy="180" r="99" fill="#fff1b4"/>
-  <g fill="white"><path d="M0 260Q40 194 110 234Q166 178 226 262Q274 208 316 246Q370 200 400 244V400H0Z"/>
-  <text x="50" y="100" font-size="42">✦</text><text x="300" y="155" font-size="58">✧</text></g>
-  <path d="M158 167q10 18 20 0m44 0q10 18 20 0m-55 20q13 18 26 0" fill="none" stroke="#325576" stroke-width="5" stroke-linecap="round"/>
-  <text x="200" y="330" text-anchor="middle" font-size="63" fill="${colors[i%4]}">${["♡","✿","☀","☾"][i%4]}</text></svg>`;
-  img.onerror=null;
-  img.src="data:image/svg+xml,"+encodeURIComponent(svg);
-}
-$("#couple").onerror=()=>fallback($("#couple"),0);
-let index=0, startX, swiped=false;
-const album=$("#album"), dialog=$("dialog");
-function photo(change){
-  index=(index+change+polaroids.length)%polaroids.length;
-  const item=polaroids[index];
-  const card=document.createElement("button"), img=new Image();
-  img.alt=item.caption;
-  img.onerror=()=>fallback(img,index);
-  img.src=item.src;
-  card.append(img,item.caption);
-  card.onclick=e=>{
-    if(swiped && e.detail)return;
-    $("dialog img").onerror=()=>fallback($("dialog img"),index);
-    $("dialog img").src=img.src;
-    $("dialog img").alt=item.caption;
-    $("dialog h3").textContent=item.caption;
-    $("dialog p").textContent=item.date;
-    dialog.showModal();
-  };
-  album.replaceChildren(card);
-  $(".controls span").textContent=(index+1)+" / "+polaroids.length;
-}
-all(".controls button").forEach((btn,i)=>btn.onclick=()=>photo(i?1:-1));
-album.onpointerdown=e=>{startX=e.clientX;swiped=false;album.firstChild.setPointerCapture(e.pointerId)};
-album.onpointermove=e=>{
-  if(startX==null)return;
-  const dx=e.clientX-startX;
-  album.firstChild.style.transform="translate3d("+Math.max(-60,Math.min(60,dx))+"px,0,0) rotate(-2deg)";
+$("#send").onclick=()=>{
+  $("#send").hidden=true;
+  $("#result").textContent=copy("welcome");
+  $("#result").nextElementSibling.hidden=false;
+  if(reduced)return;
+  const lantern=$("#flight");
+
+  lantern.removeAttribute("hidden");
+  const flight=lantern.animate([
+    {transform:"translate3d(0,0,0) scale(.65)",opacity:0},
+    {transform:"translate3d(-18px,-12vh,0) rotate(-6deg)",opacity:1,offset:.22},
+    {transform:"translate3d(30px,-35vh,0) rotate(5deg) scale(.84)",opacity:1,offset:.66},
+    {transform:"translate3d(-12px,-69vh,0) scale(.32)",opacity:0}
+  ],{duration:3400,easing:"ease-in-out"});
+  flight.onfinish=()=>lantern.setAttribute("hidden","");
 };
-album.onpointercancel=()=>{startX=null;album.firstChild.style.transform=""};
-album.onpointerup=e=>{
-  const dx=e.clientX-startX;
-  album.onpointercancel();
-  if(Math.abs(dx)>42){swiped=true;photo(dx<0?1:-1)}
-};
-$("dialog button").onclick=()=>dialog.close();
-dialog.onclick=e=>{if(e.target===dialog)dialog.close()};
 
 const letter=fill(CONFIG.letterText).replaceAll("{sender}",CONFIG.senderName), skip=$("#skip");
 function finish(){
@@ -242,6 +246,8 @@ function draw([x,y,start]){
 }
 new ResizeObserver(coat).observe(canvas);
 function reveal(){
+  if(canvas.hidden)return;
+  $("#percent").textContent="100%";
   canvas.hidden=$("#reveal").hidden=true;
   $("#scratch strong").removeAttribute("aria-hidden");
   celebrate();
@@ -253,16 +259,24 @@ function scratch(e){
   const point=[(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height,e.type==="pointerdown"];
   points.push(point);
   draw(point);
+  if(!pending)pending=setTimeout(measure,80);
 }
 canvas.onpointerdown=e=>{active=true;canvas.setPointerCapture(e.pointerId);scratch(e)};
 canvas.onpointermove=scratch;
 canvas.onpointercancel=()=>active=false;
-canvas.onpointerup=()=>{
-  active=false;
+let pending;
+function measure(){
+  clearTimeout(pending);
+  pending=null;
+  if(canvas.hidden||!canvas.width)return;
   const pixels=ctx.getImageData(0,0,canvas.width,canvas.height).data;
   let erased=0;
-  for(let i=3;i<pixels.length;i+=68)if(!pixels[i])erased++;
-  if(erased>pixels.length/68*.4)reveal();
-};
+  for(let i=3;i<pixels.length;i+=68)erased+=255-pixels[i];
+  const percentage=100*erased/(255*Math.ceil(pixels.length/68));
+  $("#percent").textContent=Math.floor(percentage)+"%";
+  if(percentage>55)reveal();
+}
+canvas.onpointerup=()=>{active=false;measure()};
 show(0);
 window.addEventListener("scroll",()=>document.body.classList.toggle("scrolled",scrollY>4),{passive:true});
+
