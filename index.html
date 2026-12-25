@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title></title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script defer src="script.js"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<radialGradient id="lamp"><stop stop-color="#fffce1"/><stop offset=".65" stop-color="#ffdf9b"/><stop offset="1" stop-color="#e79667"/></radialGradient>
+<symbol id="lantern" viewBox="0 0 80 240">
+<path d="M40 0V203" stroke="#ffe4ac" stroke-width="2"/>
+<rect x="23" y="88" width="34" height="92" rx="4" fill="#955746"/>
+<rect x="6" y="96" width="68" height="76" rx="30" fill="url(#lamp)" stroke="#ffebbf" stroke-width="2"/>
+<path d="M28 96Q9 134 28 172M52 96Q71 134 52 172M9 116Q40 121 71 116M9 152Q40 147 71 152" fill="none" stroke="#ce7546" opacity=".45"/>
+<path d="M40 120Q41 133 50 134Q41 135 40 148Q39 135 30 134Q39 133 40 120M40 195L35 226H45Z" fill="#cf7952"/>
+<circle cx="40" cy="191" r="4" fill="#f5c96b"/>
+</symbol>
+<symbol id="cloud" viewBox="0 0 500 240">
+<path d="M0 240V30Q75 7 111 77Q187 51 212 125Q300 98 324 175Q403 146 433 210Q487 195 500 240Z"/>
+</symbol>
+</defs></svg>
+<div id="sky" aria-hidden="true">
+<svg><use href="#lantern"/></svg><svg><use href="#lantern"/></svg>
+<svg><use href="#cloud"/></svg><svg><use href="#cloud"/></svg>
+<svg><use href="#cloud"/></svg><svg><use href="#cloud"/></svg>
+</div>
+
+<div id="friends" aria-hidden="true"><img alt=""><img alt=""></div>
+<header><button id="back" data-aria="back" hidden>←</button><div id="monogram"></div><nav></nav></header>
+<main>
+<section id="intro">
+<div class="label" data-copy="delivery"></div>
+<h1><span data-copy="intro"></span> <em id="name"></em></h1>
+<button id="envelope" data-aria="open">
+<svg viewBox="0 0 440 300" aria-hidden="true">
+<defs>
+<linearGradient id="paper" x2=".25" y2="1"><stop stop-color="white"/><stop offset="1" stop-color="#c5e4fc"/></linearGradient>
+<linearGradient id="fold" x2="0" y2="1"><stop stop-color="#a4cdee"/><stop offset="1" stop-color="#f8fdff"/></linearGradient>
+<radialGradient id="wax" cx=".35" cy=".2" r=".8"><stop stop-color="#fc8b74"/><stop offset=".55" stop-color="#d9534f"/><stop offset="1" stop-color="#902c38"/></radialGradient>
+</defs>
+<rect x="10" y="15" width="420" height="270" rx="15" fill="#739dc9"/>
+<rect id="note" x="33" y="28" width="374" height="244" rx="10" fill="#fffaf0" stroke="#f5c96b"/>
+<path d="M10 27L220 169 430 27V270Q430 285 415 285H25Q10 285 10 270Z" fill="url(#fold)"/>
+<path d="M11 276L201 137Q220 122 239 137L429 276Q426 285 415 285H25Q14 285 11 276" fill="url(#paper)" stroke="#95badb"/>
+<path d="M26 265L218 133 414 265Z" stroke="#dfb877" fill="none"/>
+<g id="flap">
+<path d="M10 36L196 179Q220 197 244 179L430 36Z" fill="#5379a6" opacity=".28"/>
+<path d="M10 31Q10 15 26 15H414Q430 15 430 31L238 170Q220 183 202 170Z" fill="url(#paper)"/>
+<path d="M24 31H416L220 169Z" stroke="#dcae65" fill="none" stroke-width="1.5"/>
+</g>
+<g fill="#e6b764" font-size="22"><text x="48" y="220">✧</text><text x="370" y="220">✧</text></g><g id="seal">
+<path d="M199 160L179 226 200 214 211 231 220 175 234 231 245 213 264 225 241 160" fill="#aa3840"/>
+<circle cx="220" cy="153" r="49" fill="url(#wax)" stroke="#bc4342" stroke-width="3"/>
+<circle cx="220" cy="153" r="40" fill="none" stroke="#ffd58b" stroke-width="2"/>
+<path fill="#ffdc91" d="M220 177C212 167 190 156 199 143Q209 131 220 145Q231 131 241 143C250 156 228 167 220 177M220 121L223 128L230 130L223 132L220 139L217 132L210 130L217 128Z"/>
+<rect x="90" y="213" width="260" height="38" rx="5" fill="#b63e43" stroke="#ffda92" stroke-width="2"/>
+<text id="tag" x="220" y="238" text-anchor="middle" fill="#fff2ca" font-size="19" font-family="Georgia"></text>
+</g></svg>
+</button>
+
+<button id="open" data-copy="open"></button>
+</section>
+<section hidden class="glass">
+<h2 id="greeting" data-copy="greeting"></h2>
+<img id="couple" alt="">
+<p data-copy="since"></p><div id="counter"></div>
+<button data-next data-copy="cake"></button>
+</section>
+<section hidden class="glass">
+<div class="label" data-copy="candles"></div>
+<h2 data-copy="wishTitle"></h2>
+<div id="cake">
+<button class="candle" data-aria="first"></button><button class="candle" data-aria="second"></button>
+<svg viewBox="0 0 320 184" aria-hidden="true">
+<defs>
+<linearGradient id="icing"><stop stop-color="#67a5d5"/><stop offset=".45" stop-color="#c1eaff"/><stop offset="1" stop-color="#5996d0"/></linearGradient>
+<linearGradient id="cream" x2="0" y2="1"><stop stop-color="white"/><stop offset="1" stop-color="#e5efff"/></linearGradient>
+<g id="berry"><path d="M-16 0Q-14 -13 -4 -12L1 -23Q23 0 12 5Q0 14 -16 0" fill="url(#cream)"/><circle cy="-11" r="5" fill="#f5c96b"/></g>
+</defs>
+<ellipse cx="160" cy="151" rx="154" ry="28" fill="#5791b7"/>
+<ellipse cx="160" cy="146" rx="155" ry="27" fill="#f4faff" stroke="#f5c96b" stroke-width="2"/>
+<path d="M31 44H289V139C289 169 31 169 31 139Z" fill="url(#icing)"/>
+<path d="M34 132Q160 168 286 132" fill="none" stroke="white" stroke-width="9" stroke-linecap="round" stroke-dasharray="1 11"/>
+<path d="M31 44C31 9 289 9 289 44V81Q275 99 264 74T237 84T200 80T167 89T128 78T95 90T61 74T31 70Z" fill="url(#cream)"/>
+<ellipse cx="160" cy="41" rx="125" ry="20" fill="white"/>
+<g fill="#eaaa49" font-size="22"><text x="48" y="117">✦</text><text x="98" y="128">✧</text><text x="151" y="132">♥</text><text x="206" y="128">✧</text><text x="256" y="117">✦</text></g>
+<use href="#berry" x="59" y="38"/><use href="#berry" x="94" y="32"/><use href="#berry" x="226" y="32"/><use href="#berry" x="261" y="38"/>
+</svg></div>
+<button id="wish" data-copy="wish"></button>
+<p id="result" role="status"></p>
+<button hidden data-next data-copy="album"></button>
+</section>
+<section hidden class="glass">
+<div class="label" data-copy="keepsakes"></div><h2 data-copy="memories"></h2>
+<div id="album"></div>
+<div class="controls"><button data-aria="prev">‹</button><span aria-live="polite"></span><button data-aria="next">›</button></div>
+<p data-copy="hint"></p><button data-next data-copy="read"></button>
+</section>
+<section hidden class="glass">
+<h2 data-copy="dear"></h2>
+<button id="skip" data-copy="skip"></button><div id="letter"><span></span></div>
+<h3 data-copy="surprise"></h3>
+<div id="scratch"><strong></strong><canvas data-aria="scratch"></canvas></div>
+<button class="link" id="reveal" data-copy="reveal"></button>
+<button id="restart" data-copy="restart"></button>
+</section>
+</main>
+<dialog data-aria="details"><button data-aria="close">×</button><img alt=""><h3></h3><p></p></dialog>
+</body></html>
