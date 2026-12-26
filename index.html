@@ -1,43 +1,74 @@
 <!doctype html>
 <html lang="en" dir="ltr">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#1B2A4A">
-  <title>Meryem’s 18th Birthday · A Story from Reda</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap">
-  <link rel="stylesheet" href="style.css">
-  <script defer src="script.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1B2A4A">
+<title>For Meryem • A birthday story by Reda</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+<script defer src="script.js"></script>
 </head>
 <body>
-  <div id="sky" aria-hidden="true">
-    <svg class="moon" viewBox="0 0 110 110">
-      <path d="M64 6A48 48 0 1 0 101 71A43 43 0 0 1 64 6" fill="#ffedb9"/>
-      <path d="M81 10Q82 30 98 31Q82 32 81 52Q80 32 64 31Q80 30 81 10M48 43L50 51L58 53L50 55L48 63L46 55L38 53L46 51Z" fill="#f5c96b"/>
+<div id="sky" aria-hidden="true">
+  <svg class="garland" viewBox="0 0 1200 180" preserveAspectRatio="none">
+    <path d="M0 85Q186 136 391 -6M809 -6Q1014 136 1200 85" fill="none" stroke="#ffdfa9" stroke-width="1.5"/>
+  </svg>
+  <svg class="horizon" viewBox="0 0 1200 280" preserveAspectRatio="none">
+    <path opacity=".32" d="M0 12Q112 8 144 111Q268 63 322 169Q443 108 516 212Q623 136 721 201Q840 94 927 149Q974 54 1065 91Q1118 6 1200 0V280H0Z"/>
+    <path opacity=".55" d="M0 98Q67 70 153 158Q262 113 329 215Q416 161 510 222Q594 187 672 237Q780 151 862 193Q964 109 1034 167Q1101 78 1200 92V280H0Z"/>
+    <path d="M0 150Q76 117 135 215Q222 176 302 243Q404 203 458 265Q570 201 679 267Q751 217 835 241Q916 166 1006 211Q1094 109 1200 161V280H0Z"/>
+  </svg>
+</div>
+<section id="cover">
+  <div class="eyebrow" id="dedication"></div>
+  <h1>For you, <em>Meryem</em></h1>
+  <button id="gift">
+    <svg viewBox="0 0 440 380" aria-hidden="true">
+      <defs>
+        <linearGradient id="box"><stop stop-color="#c9e9ff"/><stop offset=".56" stop-color="#f7fdff"/><stop offset="1" stop-color="#d9efff"/></linearGradient>
+        <linearGradient id="edge" x2=".2" y2="1"><stop stop-color="#5085bd"/><stop offset="1" stop-color="#99d4f7"/></linearGradient>
+        <linearGradient id="satin"><stop stop-color="#c88932"/><stop offset=".36" stop-color="#ffe6a0"/><stop offset=".64" stop-color="#f5c96b"/><stop offset="1" stop-color="#c5842d"/></linearGradient>
+        <linearGradient id="bow" x2=".25" y2="1"><stop stop-color="#ffefb8"/><stop offset=".54" stop-color="#f8cb68"/><stop offset="1" stop-color="#cb852d"/></linearGradient>
+        <radialGradient id="light"><stop stop-color="#ffefb4"/><stop offset="1" stop-color="#ffefa1" stop-opacity="0"/></radialGradient>
+      </defs>
+      <ellipse cx="222" cy="342" rx="177" ry="19" fill="#295883" opacity=".19"/>
+      <path fill="url(#box)" d="M58 161L271 188V356L58 323Z"/>
+      <path fill="url(#edge)" d="M271 188L384 143V307L271 356Z"/>
+      <path fill="#5582ad" d="M58 161L173 124L384 143L271 188Z"/>
+      <path fill="url(#satin)" d="M141 173L188 179V343L141 336Z"/>
+      <path fill="#cf923e" d="M317 169L341 159V325L317 336Z"/>
+      <path fill="#25598c" opacity=".22" d="M58 162L271 188L384 143V184L271 228L58 196Z"/>
+      <g id="glimmer"><ellipse cx="216" cy="121" rx="190" ry="123" fill="url(#light)"/><path fill="#fff3cd" d="M225 165C207 139 154 110 183 84Q202 66 225 94Q248 66 267 84C296 110 243 139 225 165"/></g>
+      <g id="lid">
+        <path fill="#fff" d="M42 138L164 93L400 119L271 169Z"/>
+        <path fill="url(#box)" d="M42 138L271 169V211L42 179Z"/>
+        <path fill="url(#edge)" d="M271 169L400 119V160L271 211Z"/>
+        <path fill="#ffdb7e" d="M134 150L259 103L309 109L185 157ZM88 121L118 110L350 138L320 150Z"/>
+        <path fill="url(#satin)" d="M134 150L185 157V199L134 192Z"/>
+        <path fill="#dea349" d="M320 150L350 138V179L320 191Z"/>
+        <path fill="url(#bow)" d="M218 119Q158 5 110 49Q54 113 218 129L217 116Q125 108 116 76Q132 49 208 129Z"/>
+        <path fill="#ab6521" d="M118 76Q144 60 208 122Q139 112 118 76"/>
+        <path fill="url(#bow)" d="M207 122Q300 -21 339 60Q372 132 214 129L226 115Q321 101 315 72Q295 50 223 129Z"/>
+        <path fill="#b9742d" d="M315 72Q289 59 224 121Q310 108 315 72"/>
+        <path fill="url(#bow)" d="M206 119Q146 104 82 146L113 149L102 176Q138 144 220 131Q276 148 291 194L307 170L331 177Q318 131 232 117Z"/>
+        <rect x="193" y="97" width="49" height="42" rx="15" fill="url(#satin)" transform="rotate(6 218 118)"/>
+      </g>
+      <g transform="rotate(8 165 257)">
+        <rect x="74" y="231" width="182" height="53" rx="13" fill="#9b3139"/>
+        <rect x="74" y="227" width="182" height="53" rx="13" fill="#d9534f" stroke="#ffe09a" stroke-width="3"/>
+        <text id="seal" x="165" y="260" font-family="Georgia" font-size="20" text-anchor="middle" fill="#fff8da"></text>
+      </g>
+      <g fill="#ffedaf"><path d="M40 38Q42 62 62 64Q42 66 40 90Q38 66 18 64Q38 62 40 38M396 202Q398 224 417 226Q398 228 396 250Q394 228 375 226Q394 224 396 202"/></g>
     </svg>
-    <svg class="clouds" viewBox="0 0 1440 300" preserveAspectRatio="none">
-      <path opacity=".28" d="M0 0Q120 0 140 92Q255 35 338 142Q440 100 490 195Q610 130 695 210Q765 138 852 191Q901 111 1017 131Q1093 36 1210 100Q1290 18 1440 15V300H0Z"/>
-      <path opacity=".6" d="M0 87Q103 59 167 167Q258 130 337 195Q432 167 515 254Q633 195 697 242Q810 166 879 224Q974 163 1054 209Q1160 96 1252 150Q1300 67 1440 76V300H0Z"/>
-      <path d="M0 157Q98 131 157 212Q247 174 325 243Q403 218 486 266Q590 224 699 281Q810 232 881 261Q979 188 1107 241Q1185 168 1294 190Q1346 128 1440 137V300H0Z"/>
-    </svg>
-  </div>
-  <div id="book">
-    <header>
-      <div class="folio">
-        <svg aria-hidden="true" viewBox="0 0 32 26" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.6">
-          <path d="M16 6Q9 1 2 3V22Q9 20 16 24Q23 20 30 22V3Q23 1 16 6V24"/>
-        </svg>
-        <span id="page" aria-live="polite"></span>
-      </div>
-      <div id="marks" aria-hidden="true"></div>
-    </header>
-    <main id="viewport"><article id="scene"></article></main>
-    <footer>
-      <button id="back"><span aria-hidden="true">←</span> Back</button>
-      <button id="next"></button>
-    </footer>
-  </div>
-</body>
-</html>
+    <span id="open"></span>
+  </button>
+</section>
+<div id="reader" hidden>
+  <header><div id="number" aria-live="polite"></div><div id="track" aria-hidden="true"></div></header>
+  <main></main>
+  <footer><button id="back"></button><button id="next"></button></footer>
+</div>
+</body></html>
