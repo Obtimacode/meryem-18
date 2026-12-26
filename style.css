@@ -93,11 +93,14 @@ main{min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin
 #badge{display:flex;align-items:center;gap:13px;color:white;position:absolute;top:-20px;left:5%;padding:9px 20px;border-radius:16px 16px 16px 4px;background:var(--accent);border:1px solid #ffde96;font-size:16px;box-shadow:0 4px 10px #16365826}
 #meter{height:16px;display:flex;gap:3px;align-items:center}
 #meter i{width:3px;height:4px;border-radius:3px;background:#ffe2a0}
-#meter.speaking i{animation:talk .24s infinite alternate ease-in-out}
-#meter i:nth-child(2){animation-delay:-.19s}
-#meter i:nth-child(3){animation-delay:-.11s}
-#meter i:nth-child(4){animation-delay:-.05s}
-@keyframes talk{to{transform:scaleY(4)}}
+#meter i{transition:transform 55ms ease-out}
+#meter.speaking i{transform:scaleY(2)}
+#meter.speaking i:nth-child(2){transform:scaleY(4)}
+#meter.speaking i:nth-child(3){transform:scaleY(3)}
+#badge{will-change:transform}
+#dialogue:focus:not(:focus-visible){outline:none}
+#portrait img{inset:0;margin:auto auto 0}
+[data-world="4"] #portrait img{margin:auto}
 #line{display:grid;font:500 clamp(19px,2.2vw,25px)/1.5 var(--serif);letter-spacing:-.01em}
 #line:before,#line span,#letter:before,#letter span{grid-area:1/1}
 #line:before{content:attr(data-line);visibility:hidden}

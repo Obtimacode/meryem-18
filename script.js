@@ -44,106 +44,126 @@ const CONFIG = {
     "volume": 0.047,
     "threshold": 0.55,
     "openingMs": 1100,
-    "exitMs": 170
+    "exitMs": 170,
+    "idleTimeoutMs": 900,
+    "idleDelayMs": 65,
+    "enterMs": 340,
+    "leadInMs": 200,
+    "lettersPerBeat": 3,
+    "beatMs": 88
   },
   "pages": [
     {
       "name": "Hanako",
-      "image": "assets/p1-hanako.webp",
-      "line": "Eighteen already, Meryem?! Look at you all grown up—even the Seven Mysteries are cheering for you today!",
       "world": 0,
-      "voicePitch": 366
+      "idleSprite": "assets/p1-hanako-idle.webp",
+      "talkSprite": "assets/p1-hanako.webp",
+      "voicePitch": 366,
+      "line": "Eighteen already, Meryem?! Look at you all grown up—even the Seven Mysteries are cheering for you today!"
     },
     {
       "name": "Nene Yashiro",
-      "image": "assets/p1-nene.webp",
-      "line": "Happy 18th birthday, Meryem! I’m so happy for you—you’re stepping into such a bright, grown-up chapter!",
       "world": 0,
-      "voicePitch": 588
+      "idleSprite": "assets/p1-nene-idle.webp",
+      "talkSprite": "assets/p1-nene.webp",
+      "voicePitch": 588,
+      "line": "Happy 18th birthday, Meryem! I’m so happy for you—you’re stepping into such a bright, grown-up chapter!"
     },
     {
       "name": "Sayori",
-      "image": "assets/p2-sayori.webp",
-      "line": "Yay, happy 18th Meryem! I brought the biggest gift box because you’re officially all grown up now!",
       "world": 1,
-      "voicePitch": 646
+      "idleSprite": "assets/p2-sayori-idle.webp",
+      "talkSprite": "assets/p2-sayori.webp",
+      "voicePitch": 646,
+      "line": "Yay, happy 18th Meryem! I brought the biggest gift box because you’re officially all grown up now!"
     },
     {
       "name": "Natsuki",
-      "image": "assets/p2-natsuki.webp",
-      "line": "I baked these cupcakes just for your 18th birthday! Don’t get used to it—I’m just really happy for you!",
       "world": 1,
-      "voicePitch": 729
+      "idleSprite": "assets/p2-natsuki-idle.webp",
+      "talkSprite": "assets/p2-natsuki.webp",
+      "voicePitch": 729,
+      "line": "I baked these cupcakes just for your 18th birthday! Don’t get used to it—I’m just really happy for you!"
     },
     {
       "name": "Yuri",
-      "image": "assets/p2-yuri.webp",
-      "line": "Happy 18th, Meryem. Turning eighteen is such a graceful milestone, and I brought this cake to celebrate you.",
       "world": 1,
-      "voicePitch": 438
+      "idleSprite": "assets/p2-yuri-idle.webp",
+      "talkSprite": "assets/p2-yuri.webp",
+      "voicePitch": 438,
+      "line": "Happy 18th, Meryem. Turning eighteen is such a graceful milestone, and I brought this cake to celebrate you."
     },
     {
       "name": "Monika",
-      "image": "assets/p2-monika.webp",
-      "line": "Happy 18th birthday, Meryem! Everyone in the club is smiling for you—enjoy every second of being 18!",
       "world": 1,
-      "voicePitch": 523
+      "idleSprite": "assets/p2-monika-idle.webp",
+      "talkSprite": "assets/p2-monika.webp",
+      "voicePitch": 523,
+      "line": "Happy 18th birthday, Meryem! Everyone in the club is smiling for you—enjoy every second of being 18!"
     },
     {
       "name": "Marinette",
-      "image": "assets/p3-marinette.webp",
-      "line": "Happy 18th birthday, Meryem! Seeing you grow into eighteen feels like watching something truly miraculous!",
       "world": 2,
-      "voicePitch": 562
+      "idleSprite": "assets/p3-marinette-idle.webp",
+      "talkSprite": "assets/p3-marinette.webp",
+      "voicePitch": 562,
+      "line": "Happy 18th birthday, Meryem! Seeing you grow into eighteen feels like watching something truly miraculous!"
     },
     {
       "name": "Cat Noir",
-      "image": "assets/p3-catnoir.webp",
-      "line": "Purr-fect milestone, Meryem! Eighteen looks amazing on you—we’re both so proud and happy for you!",
       "world": 2,
-      "voicePitch": 322
+      "idleSprite": "assets/p3-catnoir-idle.webp",
+      "talkSprite": "assets/p3-catnoir.webp",
+      "voicePitch": 322,
+      "line": "Purr-fect milestone, Meryem! Eighteen looks amazing on you—we’re both so proud and happy for you!"
     },
     {
       "name": "Omori",
-      "image": "assets/p4-omori.webp",
-      "line": "...Happy 18th, Meryem. You grew up really well. I’m glad today is bright for you.",
       "world": 3,
-      "voicePitch": 258
+      "idleSprite": "assets/p4-omori-idle.webp",
+      "talkSprite": "assets/p4-omori.webp",
+      "voicePitch": 258,
+      "line": "...Happy 18th, Meryem. You grew up really well. I’m glad today is bright for you."
     },
     {
       "name": "Kel",
-      "image": "assets/p4-kel.webp",
-      "line": "Woohoo, 18!! Happy birthday, Meryem! You’re officially a grown-up now—let’s celebrate huge!",
       "world": 3,
-      "voicePitch": 452
+      "idleSprite": "assets/p4-kel-idle.webp",
+      "talkSprite": "assets/p4-kel.webp",
+      "voicePitch": 452,
+      "line": "Woohoo, 18!! Happy birthday, Meryem! You’re officially a grown-up now—let’s celebrate huge!"
     },
     {
       "name": "Hero",
-      "image": "assets/p4-hero.webp",
-      "line": "Happy 18th birthday, Meryem! I baked a fresh cake for you—I’m genuinely so happy to see you turn 18!",
       "world": 3,
-      "voicePitch": 310
+      "idleSprite": "assets/p4-hero-idle.webp",
+      "talkSprite": "assets/p4-hero.webp",
+      "voicePitch": 310,
+      "line": "Happy 18th birthday, Meryem! I baked a fresh cake for you—I’m genuinely so happy to see you turn 18!"
     },
     {
       "name": "Basil",
-      "image": "assets/p4-basil.webp",
-      "line": "Happy 18th, Meryem! I picked blue flowers to match your day—watching you bloom into 18 makes me so happy!",
       "world": 3,
-      "voicePitch": 497
+      "idleSprite": "assets/p4-basil-idle.webp",
+      "talkSprite": "assets/p4-basil.webp",
+      "voicePitch": 497,
+      "line": "Happy 18th, Meryem! I picked blue flowers to match your day—watching you bloom into 18 makes me so happy!"
     },
     {
       "name": "Mari",
-      "image": "assets/p4-mari.webp",
-      "line": "Happy 18th birthday, Meryem. Be proud of how far you’ve grown—we’re all smiling and cheering for you.",
       "world": 3,
-      "voicePitch": 405
+      "idleSprite": "assets/p4-mari-idle.webp",
+      "talkSprite": "assets/p4-mari.webp",
+      "voicePitch": 405,
+      "line": "Happy 18th birthday, Meryem. Be proud of how far you’ve grown—we’re all smiling and cheering for you."
     },
     {
       "name": "Cinnamoroll",
-      "image": "assets/p5-cinnamoroll.webp",
-      "line": "Happy 18th birthday, Meryem! You’re all grown up now, and my fluffy heart is so, so happy for you!",
       "world": 4,
-      "voicePitch": 812
+      "idleSprite": "assets/p5-cinnamoroll-idle.webp",
+      "talkSprite": "assets/p5-cinnamoroll.webp",
+      "voicePitch": 812,
+      "line": "Happy 18th birthday, Meryem! You’re all grown up now, and my fluffy heart is so, so happy for you!"
     }
   ]
 };
@@ -158,7 +178,7 @@ const last = pages.length;
 const done = new Set();
 const collected = new Set();
 let page = -1, busy = false, timer, typing = false, letterRead = false;
-let context, output, muted = false;
+let context, output, muted = false, contextUnlocked = false;
 const activeTones = new Set();
 
 function node(tag, cls, text) {
@@ -194,40 +214,65 @@ worlds.forEach(world=>{
   $("#starsRow").append(stamp);
 });
 
-// Keep each decoded WebP available as its own reusable image node.
+// Decoded portraits are shared by the initial reading and subsequent visits.
 const cache = new Map();
-function prepare(person, priority="low") {
-  if(cache.has(person.image)) return cache.get(person.image);
+function loadImage(url, name, priority) {
+  if (cache.has(url)) {
+    const record = cache.get(url);
+    if (priority === "high") record.img.fetchPriority = priority;
+    return record;
+  }
   const img = new Image();
-  img.alt = person.name;
+  img.alt = name;
   img.decoding = "async";
   img.fetchPriority = priority;
   img.draggable = false;
-  img.src = person.image;
-  const ready = img.decode().catch(()=> {
-    if(!img.complete) return new Promise(resolve=>{img.onload=img.onerror=resolve});
+  const loaded = new Promise(resolve => {
+    img.onload = img.onerror = () => resolve();
   });
-  const entry = {img,ready};
-  cache.set(person.image,entry);
+  img.src = url;
+  const ready = typeof img.decode === "function" ? img.decode().catch(()=>loaded) : loaded;
+  const entry = {img, ready};
+  cache.set(url, entry);
   return entry;
 }
+function prepare(person, priority="low") {
+  const talk = loadImage(person.talkSprite, person.name, priority);
+  const idle = loadImage(person.idleSprite, person.name, priority);
+  return {talk, idle, ready:Promise.all([talk.ready, idle.ready])};
+}
 const first = pages.slice(0,2);
-first.forEach(person=>{
-  const link=document.createElement("link");
-  link.rel="preload";
-  link.as="image";
-  link.href=person.image;
-  link.fetchPriority="high";
-  document.head.append(link);
-});
-function idle(fn) {
-  if (window.requestIdleCallback) window.requestIdleCallback(fn,{timeout:900});
-  else setTimeout(fn,65);
+for(const person of first) {
+  for(const url of [person.talkSprite,person.idleSprite]){
+    const link=document.createElement("link");
+    link.rel="preload";
+    link.as="image";
+    link.href=url;
+    link.fetchPriority="high";
+    document.head.append(link);
+  }
+}
+function idleTask(fn) {
+  if (window.requestIdleCallback) window.requestIdleCallback(fn,{timeout:settings.idleTimeoutMs});
+  else setTimeout(fn,settings.idleDelayMs);
 }
 function warm(index=2) {
-  if(index<last) idle(()=>prepare(pages[index]).ready.then(()=>warm(index+1)));
+  if(index<last) idleTask(()=>prepare(pages[index]).ready.then(()=>warm(index+1)));
 }
 Promise.all(first.map(person=>prepare(person,"high").ready)).then(()=>warm());
+
+async function portraitFor(index) {
+  const pair = prepare(pages[index], "high");
+  // Each page has a single still illustration. Rereads use the quiet portrait.
+  const reading = !done.has(index) && !reduced.matches;
+  const preferred = reading ? pair.talk : pair.idle;
+  const backup = reading ? pair.idle : pair.talk;
+  await preferred.ready;
+  if (preferred.img.naturalWidth) return preferred.img;
+  await backup.ready;
+  return backup.img;
+}
+
 
 // Unlock Web Audio synchronously inside the opening tap on iOS.
 function enableSound() {
@@ -239,7 +284,15 @@ function enableSound() {
       output.gain.value = muted ? 0 : settings.volume;
       output.connect(context.destination);
     }
-    if (context.state !== "running") context.resume().catch(()=>{});
+    if(context.state !== "running")context.resume().catch(()=>{});
+    if(!contextUnlocked){
+      const unlock=context.createBufferSource();
+      unlock.buffer=context.createBuffer(1,1,context.sampleRate);
+      unlock.connect(output);
+      unlock.onended=()=>unlock.disconnect();
+      unlock.start();
+      contextUnlocked=true;
+    }
   } catch {
     $("#sound").disabled=true;
     $("#sound").title=CONFIG.silent;
@@ -282,6 +335,9 @@ $("#sound").onclick=()=>{
   soundUI();
 };
 document.addEventListener("visibilitychange",()=>{if(document.hidden)quiet()});
+document.addEventListener("pointerdown",()=>{
+  if(context && !muted && context.state!=="running") enableSound();
+},{passive:true});
 
 function burst(origin=false){
   if(reduced.matches)return;
@@ -320,7 +376,7 @@ function stopWriting(){
 function write(text, target, finish, person) {
   stopWriting();
   typing=true;
-  let i=0;
+  let i=0, run=0;
   target.textContent="";
   function step(){
     if(i===text.length){finish();return}
@@ -328,14 +384,27 @@ function write(text, target, finish, person) {
     target.textContent=text.slice(0,i);
     if(person){
       const voiced=/[a-z0-9]/i.test(char);
-      $("#meter").classList.toggle("speaking",voiced);
-      if(voiced) blip(person.voicePitch);
-      else quiet();
+      const meter=$("#meter");
+      if(!voiced){
+        run=0;
+        meter.classList.remove("speaking");
+        quiet();
+      }else{
+        const beat=run++ % settings.lettersPerBeat === 0;
+        meter.classList.toggle("speaking",run % settings.lettersPerBeat!==0);
+        if(beat){
+          blip(person.voicePitch);
+          const badge=$("#badge");
+          if(!reduced.matches && badge.animate){
+            badge.animate([{transform:"translateY(0)"},{transform:"translateY(-1.8px)",offset:.4},{transform:"translateY(0)"}],{duration:settings.beatMs,easing:"ease-out"});
+          }
+        }
+      }
     }
     timer=setTimeout(step,person?(/[.!?,—]/.test(char)?settings.pauseMs:settings.dialogueMs):settings.letterMs);
   }
   if(reduced.matches)finish();
-  else step();
+  else timer=setTimeout(step,person?settings.leadInMs:0);
 }
 function allowNext(){
   $("#next").hidden=false;
@@ -379,13 +448,9 @@ async function turn(index){
   if(index>page&&page>=0&&!done.has(page))return;
   busy=true;
   stopWriting();
-  if(!muted && context?.state==="suspended")enableSound();
+  if(!muted && context && context.state!=="running")enableSound();
   const person=pages[index];
-  const entry=person?prepare(person,"high"):null;
-  if(entry){
-    entry.img.fetchPriority="high";
-    await Promise.race([entry.ready,new Promise(resolve=>setTimeout(resolve,1500))]);
-  }
+  const illustration=person ? await portraitFor(index) : null;
   const panel=$("#panel");
   if(page>=0&&page<last&&!reduced.matches){
     await panel.animate([{transform:"none",opacity:1},{transform:"translate3d("+(index>page?-35:35)+"px,0,0)",opacity:0}],{duration:settings.exitMs,easing:"ease-in"}).finished.catch(()=>{});
@@ -405,7 +470,7 @@ async function turn(index){
   busy=false;
   if(person){
     $("#world").textContent=worlds[person.world];
-    $("#portrait").replaceChildren(entry.img);
+    $("#portrait").replaceChildren(illustration);
     $("#cake").hidden=index!==cakePage;
     $("#speaker").textContent=person.name;
     $("#dialogue").classList.remove("complete");
@@ -416,12 +481,12 @@ async function turn(index){
       {opacity:0,transform:"translate3d(34px,10px,0) scale(.97)"},
       {opacity:1,transform:"translate3d(-3px,0,0) scale(1.01)",offset:.74},
       {opacity:1,transform:"none"}
-    ],{duration:340,easing:"ease-out"});
+    ],{duration:settings.enterMs,easing:"ease-out"});
     if(done.has(index))finishLine();
     else write(person.line,$("#line span"),finishLine,person);
     $("#dialogue").focus({preventScroll:true});
     $("main").scrollTop=0;
-    if(pages[index+1])prepare(pages[index+1]);
+    if(pages[index+1]) prepare(pages[index+1],"high");
   } else {
     $("#title").tabIndex=-1;
     $("#title").focus({preventScroll:true});
@@ -552,5 +617,3 @@ canvas.onpointermove=scratch;
 canvas.onpointercancel=canvas.onpointerup=e=>{if(e.pointerId===pointer)pointer=null};
 $("#reveal").onclick=reveal;
 new ResizeObserver(coat).observe(canvas);
-
-
